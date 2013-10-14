@@ -5,8 +5,9 @@ It'll only likely work on Linux, and requires a somewhat modern C++ compiler wit
 Building SeaSocks
 -----------------
 
-SeaSocks needs TCLAP to build (for a test app; I'm considering removing this..). If you want to run its tests, then GoogleMock is needed and you need to pass `--with-gmock=PATH_TO_THE_GMOCK_DIRECTORY`.  Otherwise just:
+SeaSocks has GoogleMock as an optional external dependency. If you want to run its tests, then GoogleMock is needed and you need to pass `--with-gmock=PATH_TO_THE_GMOCK_DIRECTORY`.  Otherwise just:
 
+    $ autoconf
     $ ./configure
     $ make
 
