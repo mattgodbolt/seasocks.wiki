@@ -10,7 +10,8 @@ SeaSocks needs TCLAP to build (for a test app; I'm considering removing this..).
     $ ./configure
     $ make
 
-And then check out a test app:
+And then run one of test apps:
+
     $ bin/ws_test
 
 Visit http://localhost:9090/ and see a somewhat uninspiring but very minimal web socket test application.  You can control the number by clicking, and if you open several browsers you'll see the number ticks up in each when you click on it.
