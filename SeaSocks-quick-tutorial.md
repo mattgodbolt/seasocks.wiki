@@ -26,11 +26,13 @@ SeaSocks needs to log stuff from time to time.  To control where the logging goe
 
 Create a `Server` and give it the logger, then call `serve("path", port);` and you're done!  `serve` blocks forever, or until another thread calls `server.terminate();`.  For our simple example we'll let Ctrl-C be our killer.  Our example then is:
 
-    void example() {
-      auto logger = make_shared<PrintfLogger>();
-      Server server(logger);
-      server.serve("web", 9090);
-    }
+```cpp
+void example() {
+  auto logger = make_shared<PrintfLogger>();
+  Server server(logger);
+  server.serve("web", 9090);
+}
+```
 
 To add web sockets support, we need to create a subclass of WebSocket::Handler (from `<seasocks/WebSocket.h>`).  There are three methods to override: `onConnect`, `onData` and `onDisconnect`.  `onData` is optional, if you don't care for replies from your clients.  When you get called for `onConnect`, you're handed a `WebSocket` which you can stash away in a list of "connected clients" (until `onDisconnect` is called, anyway).  This `WebSocket` has a method to let you send data to your clients.
 
@@ -38,21 +40,23 @@ A quick side-note on threading: SeaSocks is *single-threaded* - which makes it q
 
 Anyway, armed with your own `WebSocket::Handler`, you can register it as a named handler before calling `serve` by passing it to `server.addWebSocketHandler("/endpoint", handler);`.  Then, JavaScript connecting to `/endpoint` will talk to your `Handler`.  Here's a really simple "chat" server:
 
-    struct ChatHandler : WebSocket::Handler {
-      set<WebSocket *> connections;
-      void onConnect(WebSocket *socket) override 
-        { connections.insert(socket); }
-      void onData(WebSocket *, const char *data) override 
-        { for (auto c : connections) c->send(data); }
-      void onDisconnect(WebSocket *socket) override 
-        { connections.erase(socket); }
-    };
+```cpp
+struct ChatHandler : WebSocket::Handler {
+  set<WebSocket *> connections;
+  void onConnect(WebSocket *socket) override 
+    { connections.insert(socket); }
+  void onData(WebSocket *, const char *data) override 
+    { for (auto c : connections) c->send(data); }
+  void onDisconnect(WebSocket *socket) override 
+    { connections.erase(socket); }
+};
 
-    void chat() {
-      Server server(make_shared<PrintfLogger>());
-      server.addWebSocketHandler("/chat", make_shared<ChatHandler>());
-      server.serve("web", 9090);
-    }
+void chat() {
+  Server server(make_shared<PrintfLogger>());
+  server.addWebSocketHandler("/chat", make_shared<ChatHandler>());
+  server.serve("web", 9090);
+}
+```
 
 There's a bunch of handy JSON formatters in `<server/util/Json.h>` of the form `makeArray(...)` or similar.
 
