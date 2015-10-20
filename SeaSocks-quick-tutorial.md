@@ -12,9 +12,10 @@ SeaSocks builds using CMake, which can be installed with your favourite package 
     $ cmake ..
     $ make
 
-And then run one of test apps:
+And then run one of test apps (which need to run from the root of the project, not the build directory).
 
-    $ src/app/c/ws_test
+    $ cd .. 
+    $ build/src/app/c/ws_test
 
 Visit http://localhost:9090/ and see a somewhat uninspiring but very minimal web socket test application.  You can control the number by clicking, and if you open several browsers you'll see the number ticks up in each when you click on it.
 
