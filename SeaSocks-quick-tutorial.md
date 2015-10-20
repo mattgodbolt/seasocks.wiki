@@ -5,15 +5,16 @@ It'll only likely work on Linux, and requires a somewhat modern C++ compiler wit
 Building SeaSocks
 -----------------
 
-SeaSocks has GoogleMock as an optional external dependency. If you want to run its tests, then GoogleMock is needed and you need to pass `--with-gmock=PATH_TO_THE_GMOCK_DIRECTORY`.  Otherwise just:
+SeaSocks builds using CMake, which can be installed with your favourite package manager pretty simply. Once you've got it installed:
 
-    $ autoconf
-    $ ./configure
+    $ mkdir build
+    $ cd build
+    $ cmake ..
     $ make
 
 And then run one of test apps:
 
-    $ bin/ws_test
+    $ src/app/c/ws_test
 
 Visit http://localhost:9090/ and see a somewhat uninspiring but very minimal web socket test application.  You can control the number by clicking, and if you open several browsers you'll see the number ticks up in each when you click on it.
 
