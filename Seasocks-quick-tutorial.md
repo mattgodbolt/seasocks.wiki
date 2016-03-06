@@ -1,8 +1,8 @@
-SeaSocks is a tiny embeddable C++ server with WebSockets support.
+Seasocks is a tiny embeddable C++ server with WebSockets support.
 
 It'll only likely work on Linux, and requires a somewhat modern C++ compiler with good C++11 support, so something like GCC 4.7 or a recent clang is needed.
 
-Building SeaSocks
+Building Seasocks
 -----------------
 
 SeaSocks builds using CMake, which can be installed with your favourite package manager pretty simply. Once you've got it installed:
@@ -19,10 +19,10 @@ And then run one of test apps (which need to run from the root of the project, n
 
 Visit http://localhost:9090/ and see a somewhat uninspiring but very minimal web socket test application.  You can control the number by clicking, and if you open several browsers you'll see the number ticks up in each when you click on it.
 
-Using SeaSocks
+Using Seasocks
 --------------
 
-Everything in SeaSocks is in the `seasocks` namespace.  Unless there's a clash with your own classes, it's convenient to put a `using namespace seasocks;` at the top of your C++ files.  The code below assumes you've done this.  Additionally, we'll assume `using namespace std;` to make things shorter.
+Everything in Seasocks is in the `seasocks` namespace.  Unless there's a clash with your own classes, it's convenient to put a `using namespace seasocks;` at the top of your C++ files.  The code below assumes you've done this.  Additionally, we'll assume `using namespace std;` to make things shorter.
 
 SeaSocks needs to log stuff from time to time.  To control where the logging goes, you'll need an implementation of the `Logger` class (from `<seasocks/Logger.h>`).  If `stdout` is good enough for you, just make a `PrintfLogger` (from `<seasocks/PrintfLogger.h>`).
 
