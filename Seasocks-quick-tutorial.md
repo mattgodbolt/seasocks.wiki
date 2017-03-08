@@ -68,7 +68,7 @@ WebSockets are SeaSocks's main motivation, but static content's possible too.  Y
 
 As of this [this commit](https://github.com/mattgodbolt/seasocks/commit/027afb7e797737bd3f2b5cc79146a8ecf3934916), seasocks supports per-message deflate as described in [RFC 7692](https://tools.ietf.org/html/rfc7692). See the notes in that commit message for some current limitations.
 
-In order to use this feature, it must be enabled. After creating a `seasocks::Server` object, call the `setPerMessageDeflateEnabled`:
+In order to use this feature, it must be enabled. After creating a `seasocks::Server` object, call the `setPerMessageDeflateEnabled` method:
 
 ```cpp
     server.setPerMessageDeflateEnabled(true);
