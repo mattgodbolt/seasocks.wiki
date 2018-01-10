@@ -1,6 +1,6 @@
 Seasocks is a tiny embeddable C++ server with WebSockets support.
 
-It'll only likely work on Linux, and requires a somewhat modern C++ compiler with good C++11 support, so something like GCC 4.7 or a recent clang is needed.
+It'll only likely work on Linux, and requires a somewhat modern C++ compiler with good C++14 support, so something like GCC 5 or a recent clang is needed.
 
 Building Seasocks
 -----------------
